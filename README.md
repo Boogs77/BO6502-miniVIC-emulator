@@ -103,5 +103,11 @@ The test suite runs the real BIOS headless, loads a game from the emulated SD ca
 
 > The default ROM contains Microsoft BASIC 1977 (built from [mist64/msbasic](https://github.com/mist64/msbasic)) and WozMon, for educational and hobby use.
 
+## 📜 License
+
+This project is released under the [MIT License](LICENSE). Copyright (c) 2026 Boogs77.
+
+Only the code of this repository is covered. The ROM images bundled with the emulator contain Microsoft BASIC and WozMon, which are not covered by this license.
+
 ---
 *Created by Boogs77 - 2026*
