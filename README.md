@@ -37,7 +37,7 @@ A browser emulator for the **[BO6502](https://github.com/Boogs77/BO6502_65C02-ba
 | **VDU** | TMS9918A | `$B000` · IRQ | `$B000` · NMI | `$B000` · NMI |
 | **Serial I/O** | W65C51 ACIA | `$C000` | `$C000` | `$C000` |
 | **KEYb** | W65C22 + PS/2 (raw set 2 scancodes) | `$D180` | `$D180` | — |
-| **Joystick** | W65C22 + 2x DB9 (Sega) / 2x JAMMA panels | `$D1A0` | `$D580` | `$D580` · 8 bits |
+| **Joystick** | W65C22 + 2x DB9 (Sega) / JAMMA interface (players 1 and 2) | `$D1A0` | `$D580` | `$D580` · 8 bits |
 | **SD Card** | W65C22 SPI bit-bang | `$D1B0` | `$DD80` | `$DD80` + switches |
 | **Audio** | 2x AY-3-8910 stereo | `$D1C0` | `$D380` | `$D380` |
 | **Big LCD** | W65C22 + Toshiba T6963C, 160x128 | `$D190` | — | — |
