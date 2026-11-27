@@ -93,8 +93,8 @@ Shared hardware: W65C02S, 32 KB RAM `$0000-$7FFF`, 32 KB ROM `$8000-$FFFF` (with
 - The BO6502 is configurable in the rack (boards, addresses, INT line, 0.5/1/2 MHz clock) **only with the machine off**; the miniVIC and the Arcade6502 are fixed.
 - Joystick: bit 0 up, 1 down, 2 left, 3 right, 4 button 1, 5 button 2 (0 = pressed on the pins).
 - PSG clock = CPU clock (1 MHz: period = 1,000,000 / (16 × f)).
-- **Decision 2026-10-23**: the BO6502 audio board uses the same decoding as the miniVIC (only the address changes);
-  the AUDIO module README (A0 = BC1, A1 = BDIR, A2 = 0 left) must be checked and fixed later with the user.
+- BO6502 audio (confirmed 2026-11-27, rev. 03): two boards with one AY each, right `$D1C0`, left `$D1C4`; latch +0,
+  write +1, **read +2** (the emulator reads at +1, see `docs/TODO.md`). Source: AUDIO module README of the hardware repository.
 - Legacy LCD: '4bit' wiring = BIOS `lcd.s` (PB0-3 → DB4-7, PB4 RS, PB5 RW, PB6 E); '8bit' = LCD_KEYb board
   README (PB data, RS/RW/E on PA5/PA6/PA7, Ben Eater style guess). The keyboard part of that board is not emulated.
 - Bus: with overlapping boards the first one in rack order answers (`BO6502_BOARD_ORDER`); the rack shows the conflict.
