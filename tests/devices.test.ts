@@ -1,6 +1,7 @@
-// Chip tests: TMS9918A (ports, sprites, collisions) and AY-3-8910 (tone, envelope)
+// Chip tests: TMS9918A (ports, sprites, collisions), AY-3-8910 (tone, envelope) and audio board decoding
 import { TMS9918A } from '../src/devices/TMS9918A';
 import { AY38910, AY_LEVELS } from '../src/devices/AY38910';
+import { AudioBoard } from '../src/boards/Boards';
 import { assert } from './helpers';
 
 function vdpWriteReg(v: TMS9918A, r: number, val: number) { v.writeControl(val); v.writeControl(0x80 | r); }
@@ -95,10 +96,25 @@ function testAyEnvelope(): void {
   assert(tri.includes(0) && tri.includes(AY_LEVELS[15]), 'shape 14: triangle');
 }
 
+/** latch +0, write +1, read +2 (right chip at the base, left chip at +4) */
+function testAudioBoardDecoding(): void {
+  const board = new AudioBoard();
+  board.attach({ cpuHz: 1_000_000, cycles: () => 0, audio: { inputRate: 0, push: () => {} } } as unknown as Parameters<AudioBoard['attach']>[0]);
+  for (const [base, ay] of [[0, board.right], [4, board.left]] as const) {
+    board.write(base, 8); board.write(base + 1, 11);
+    assert(ay.regs[8] === 11, 'AY latch +0, write +1');
+    assert(board.read(base + 2) === 11, 'AY read +2');
+    assert([0, 1, 3].every(o => board.read(base + o) === 0xFF), 'nothing to read at +0, +1, +3');
+    board.write(base + 2, 9); board.write(base + 3, 5);
+    assert(ay.regs[8] === 11, 'writes at +2 and +3 do nothing');
+  }
+}
+
 export default async function () {
   testVdpPorts();
   testSprites();
   testVdpInterrupt();
   testAyTone();
   testAyEnvelope();
+  testAudioBoardDecoding();
 }

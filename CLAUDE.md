@@ -85,7 +85,7 @@ Shared hardware: W65C02S, 32 KB RAM `$0000-$7FFF`, 32 KB ROM `$8000-$FFFF` (with
 | KEYb | W65C22 + PS/2 (port A = scancode, CA1 = KB_INT) | `$D180` | `$D180` |
 | Joystick | W65C22 (PA = P1, PB = P2, active low) | `$D1A0` | `$D580` |
 | SD Card | W65C22 (PA1 MISO, PA2 MOSI, PA3 SCK, PA4 CS) | `$D1B0` | `$DD80` |
-| Audio | 2x AY-3-8910 (A0: 0 latch, 1 data; A2: 0 right, 1 left) | `$D1C0` | `$D380` |
+| Audio | 2x AY-3-8910 (+0 latch, +1 write, +2 read; A2: 0 right, 1 left) | `$D1C0` | `$D380` |
 | Big LCD | W65C22 + T6963C 160x128 (PB data; PA0 /RD, PA1 /WR, PA2 /CE, PA3 C/D, PA4 /HALT, PA5 /RST) | `$D190` | — |
 | Legacy LCD | W65C22 + HD44780 16x2, decodes the whole `$Dxxx` page (off by default) | `$D000` | — |
 | LED test | W65C22, 16 LEDs (PA, PB; lit = output at 1), decodes the whole `$Dxxx` page (off by default) | `$D000` | — |
@@ -94,7 +94,8 @@ Shared hardware: W65C02S, 32 KB RAM `$0000-$7FFF`, 32 KB ROM `$8000-$FFFF` (with
 - Joystick: bit 0 up, 1 down, 2 left, 3 right, 4 button 1, 5 button 2 (0 = pressed on the pins).
 - PSG clock = CPU clock (1 MHz: period = 1,000,000 / (16 × f)).
 - BO6502 audio (confirmed 2026-11-27, rev. 03): two boards with one AY each, right `$D1C0`, left `$D1C4`; latch +0,
-  write +1, **read +2** (the emulator reads at +1, see `docs/TODO.md`). Source: AUDIO module README of the hardware repository.
+  write +1, **read +2**, other accesses do nothing. Same circuit on the miniVIC (schematic v41) and the Arcade6502;
+  `AudioBoard` follows it. Source: AUDIO module README of the hardware repository.
 - Legacy LCD: '4bit' wiring = BIOS `lcd.s` (PB0-3 → DB4-7, PB4 RS, PB5 RW, PB6 E); '8bit' = LCD_KEYb board
   README (PB data, RS/RW/E on PA5/PA6/PA7, Ben Eater style guess). The keyboard part of that board is not emulated.
 - Bus: with overlapping boards the first one in rack order answers (`BO6502_BOARD_ORDER`); the rack shows the conflict.

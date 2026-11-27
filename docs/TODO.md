@@ -33,10 +33,6 @@ The front-end (list, gallery, game pages, tests, Jukebox entry) is in the Arcade
 - HD44780: real busy timings, Japanese A00 CGROM.
 
 ## 📐 To check on the schematics (with the user)
-- AY register reads.
-- BO6502 audio board rev. 03 (decoding confirmed 2026-11-27): the real board reads the AY registers at offset +2
-  (and +6), `AudioBoard.read` answers at the odd offsets. Writes (latch +0, data +1) match. Check the miniVIC
-  schematic too before changing the code.
 - IRQ line of ACIA/VIA.
 - Legacy LCD '8bit' wiring (RS/RW/E on PA5/PA6/PA7 is a Ben Eater style guess).
 

@@ -199,7 +199,9 @@ export class SdCardBoard extends BaseBoard {
 // ---------------------------------------------------------------- AUDIO 2 x AY-3-8910
 /**
  * Stereo audio board: A2 selects the chip (0 = right, 1 = left),
- * A0 selects register latch (0) or data (1). E.g. miniVIC: $D380/$D381 right, $D384/$D385 left.
+ * A0, A1 and R/~W give BC1/BDIR through a 74AC138 and a 74HCT00 (same circuit on BO6502, miniVIC, Arcade6502):
+ * write +0 latches the register number, write +1 writes it, read +2 reads it; every other access does nothing.
+ * E.g. miniVIC: $D380/$D381/$D382 right, $D384/$D385/$D386 left.
  * The two PSGs advance together to the current CPU cycle before every access.
  */
 export class AudioBoard extends BaseBoard {
@@ -237,18 +239,18 @@ export class AudioBoard extends BaseBoard {
 
   read(o: number): number {
     this.sync();
-    return o & 1 ? this.chip(o).readData() : 0xFF;
+    return this.peek(o);
   }
 
   write(o: number, v: number): void {
     this.sync();
     const c = this.chip(o);
-    if (o & 1) c.writeData(v);
-    else c.latch(v);
+    if ((o & 3) === 0) c.latch(v);
+    else if ((o & 3) === 1) c.writeData(v);
   }
 
   peek(o: number): number {
-    return o & 1 ? this.chip(o).readData() : 0xFF;
+    return (o & 3) === 2 ? this.chip(o).readData() : 0xFF;
   }
 
   /** brings the PSGs to the current CPU cycle, producing the audio samples */
